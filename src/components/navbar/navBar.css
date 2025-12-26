@@ -1,0 +1,39 @@
+.navbar {
+  display: flex;
+  justify-content: space-between; /* Separa Logo e Botões */
+  align-items: center;
+  padding: 0 40px;
+  height: 130px;
+  background: linear-gradient(90deg, var(--color-blue-escuro), var(--color-blue-claro),rgb(0, 255, 157),rgb(255, 251, 2), rgb(248, 0, 95));
+  color: white;
+  
+  /* Fixar no topo */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000; /* Garante que fique acima de tudo */
+  box-sizing: border-box;
+}
+
+.navbar-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 15px; /* Espaço entre os botões */
+}
+
+/* Exemplo de estilo para os botões */
+.nav-btn {
+  width: 100%;
+  padding: 10px 30px;
+  cursor: pointer;
+  background-color: rgb(241, 58, 128);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 4px;
+  font-size: 20px;
+}

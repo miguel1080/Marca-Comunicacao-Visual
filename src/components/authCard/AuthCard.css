@@ -1,0 +1,52 @@
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  padding: 3rem;
+  width: 100%;
+  
+  /* Gradiente e Vidro */
+  background: linear-gradient(135deg, var(--color-blue-escuro), var(--color-blue-claro));
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  
+  /* Sombra suave */
+  box-shadow: 0 20px 40px rgba(0, 32, 100, 0.3);
+  color: var(--color-white);
+  gap: 1rem;
+
+  transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  transition: max-height 0.6s ease-in-out, padding 0.6s ease;
+  height: auto;
+  overflow: hidden;
+}
+
+
+/* Padronização dos elementos internos para Login e Cadastro */
+
+/* Logo pequena dentro do card */
+.auth-card img {
+  width: 6rem;
+  
+  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
+  
+}
+
+/* Título (Login / Cadastro) */
+.auth-card h2 {
+  margin-bottom: 2rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  
+}
+
+/* Responsividade do Card */
+@media (max-width: 900px) {
+  .auth-card {
+    padding: 3rem;
+  }
+}

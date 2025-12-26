@@ -1,0 +1,40 @@
+/* Container que agrupa Label e Input */
+.input-padrao-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.input-padrao-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-left: 0.2rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.input-padrao-group input {
+  padding: 0.8rem 1rem;
+  border-radius: 0.5rem;
+  /* Importante: Mantemos a borda transparente para o layout não pular no hover */
+  border: 2px solid transparent; 
+  background-color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  outline: none;
+  width: 100%;
+  transition: all 0.3s ease;
+  color: #333; /* Cor do texto digitado */
+}
+
+/* Estado de Foco (O brilho azul) */
+.input-padrao-group input:focus {
+  background-color: #fff;
+  border-color: var(--color-blue-claro);
+  box-shadow: 0 0 0 4px rgba(0, 201, 236, 0.3);
+  transform: translateY(-2px);
+}
+
+.input-padrao-group input::placeholder {
+  color: #999;
+  font-size: 0.9rem;
+}

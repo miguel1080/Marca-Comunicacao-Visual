@@ -4,6 +4,7 @@ import Logo from '../../assets/LogoMarca2.svg'
 import ToggleSwitch from '../../components/toggleSwitch/ToggleSwitch.jsx'
 import AuthCard from '../../components/authCard/AuthCard.jsx'
 import LogoFloat from '../../components/logoFloat/LogoFloat.jsx'
+import Notification from '../../components/notification/Notification.jsx'
 import LoginForm from './LoginForm.jsx'
 import CadastroForm from './CadastroForm.jsx'
 
@@ -11,9 +12,17 @@ import CadastroForm from './CadastroForm.jsx'
 function Auth() {
   const [isLogin, setIsLogin] = useState(true);
 
+  const [mensagem, setMensagem] = useState("");
+
   return (
+
+    
       <main className={!isLogin ? 'modo-cadastro' : ''}> 
         
+        <Notification 
+            texto={mensagem} 
+            aoFechar={() => setMensagem("")} 
+        />
         
         <section className="esquerda slide-in-left">
             <LogoFloat />
@@ -39,7 +48,7 @@ function Auth() {
 
               
                 <div key={isLogin ? 'login' : 'cadastro'} className="anime-wrapper">
-                    {isLogin ? <LoginForm /> : <CadastroForm />}
+                    {isLogin ? <LoginForm setMensagem={setMensagem} /> : <CadastroForm setMensagem={setMensagem} />}
                 </div>
                 
             </AuthCard>

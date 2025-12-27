@@ -1,31 +1,21 @@
-import sqlite3 from 'sqlite3';
+import mysql from 'mysql2';
+import dotenv from 'dotenv';
 
-// 1. Criar e Conectar ao Banco de Dados
-const db = new sqlite3.Database('backend/database/data.db', (err) => {
-    if (err) {
-        console.error('Erro ao abrir o banco:', err.message);
-    } else {
-        console.log('Conectado ao banco de dados SQLite (via configdata).');
-    }
+
+dotenv.config();
+
+const pool = mysql.createPool({
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
+console.log('Pool de conexões com MySQL iniciado...');
 
-db.serialize(() => {
-    db.run(`CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            password TEXT,
-            email TEXT UNIQUE,
-            name TEXT,
-            birthDate TEXT,
-            phone TEXT,
-            cpf TEXT UNIQUE
-            )`, (err) => {
-        if (err) {
-            console.error('Erro ao criar tabela:', err.message);
-        } else {
-            console.log('Tabela "users" verificada/criada com sucesso.');
-        }
-    });
-});
 
-export default db;
+export default pool.promise();

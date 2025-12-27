@@ -1,12 +1,11 @@
 import { useRef } from 'react'
 import InputPadrao from '../../components/ui/InputPadrao.jsx'
 import BotaoPrincipal from '../../components/ui/BotaoPrincipal.jsx'
-import api from '../../services/api.js'
 import cadastrar from '../../services/cadastroService.js'
 
 
 
-export default function CadastroForm() {
+export default function CadastroForm({setMensagem}) {
   
   const inputName = useRef(null)
   const inputEmail = useRef(null)
@@ -17,26 +16,26 @@ export default function CadastroForm() {
   const inputPhone = useRef(null)
 
  function handleSubmit(event) {
-    // Montamos um objeto simples apenas com os valores atuais
-    const dada = {
+    
+    const data = {
         name: inputName.current?.value,
         email: inputEmail.current?.value,
         password: inputPassword.current?.value,
         confirmPassword: inputConfirm.current?.value,
-        birthDate: inputBirthDate.current?.value,
+        birth_date: inputBirthDate.current?.value,
         cpf: inputCPF.current?.value,
         phone: inputPhone.current?.value
     };
 
     // Passamos o evento e o objeto de dados para o serviço
-    cadastrar(event, data);
+    cadastrar(event, data, setMensagem);
   }
   
   return (
-    <form className="form-animado cadastro-grid">
+    <form className="form-animado cadastro-grid" onSubmit={handleSubmit}>
       
      
-      <div className="grid-span-2">
+      <div className="grid-span-2" >
         <InputPadrao 
         label="Nome Completo" 
         id="nome" type="text" 
@@ -105,7 +104,7 @@ export default function CadastroForm() {
       <div className="btn-container">
         <BotaoPrincipal 
         type="submit"
-        onClick={handleSubmit}
+        
         >
           Cadastrar
         </BotaoPrincipal>

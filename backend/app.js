@@ -22,24 +22,28 @@ app.use(cors());
 
 
 
-app.post('/cadastro', (req, res) => {
-    const { password, email, name, birthDate, phone, cpf } = req.body;
-    const query = `INSERT INTO users (password, email, name, birthDate, phone, cpf) VALUES (?, ?, ?, ?, ?, ?)`;
+app.post('/cadastro', async (req, res) => {
+    const { password, email, name, birth_date, phone, cpf } = req.body;
+    const query = `
+    INSERT INTO users (password, email, name, birth_date, phone, cpf) 
+    VALUES (?, ?, ?, ?, ?, ?)`;
 
+  try { 
+    const result = await db.query(query, [password, email, name, birth_date, phone, cpf]);
+      res.status(201).json({ message: "Usuário cadastrado com sucesso!" });
+      console.log("Usuário cadastrado com sucesso!" + name);
+      console.log(result);
 
-    db.run(query, [password, email, name, birthDate, phone, cpf], (err) => {
-        if (err) {
-            console.error(err.message);
-            if (err.message.includes('UNIQUE')) {
-                return res.status(400).json({ message: "Email ou CPF já cadastrados." });
-            }
-            return res.status(500).json({ message: "Erro ao cadastrar usuário." });
+  }catch (err) {
+    console.error(err);
+    if (err.code === 'ER_DUP_ENTRY') {
+            return res.status(400).json({ message: "Email ou CPF já cadastrados." });
         }
-        
-      
-        res.status(201).json({ message: "Usuário cadastrado com sucesso!"});
+    
+  }
+
+    
     });
-});
 
 
 
@@ -50,58 +54,73 @@ app.post('/cadastro', (req, res) => {
 
 
 
-app.post('/login', (req, res) => {
+app.post('/login', async (req, res) => {
     const { email, password } = req.body;
     const query = `SELECT * FROM users WHERE email = ? AND password = ?`;
 
-    db.get(query, [email, password], (err, row) => {
-        if (err) {
-            console.error(err.message);
-            return res.status(500).json({ message: "Erro interno no servidor." });
-        }
+    try {
+        // O MySQL retorna um array de arrays. O primeiro item [rows] são os dados.
+        const [rows] = await db.query(query, [email, password]);
 
-        if (row) {res.status(200).json({ 
-                  message: "Login realizado com sucesso!",
-                  user: {
-                      id: row.id,
-                      name: row.name,
-                      email: row.email,
-                      entrar : true }
-                  });
-
-        } else {res.status(401).json({ message: "Email ou senha incorretos.",
+        // Se o array rows tiver algo, o usuário existe
+        if (rows.length > 0) {
+            const user = rows[0]; // Pegamos o primeiro usuário encontrado
+            console.log("usuario com nome: "+ user.name +" e id: "+ user.id +" logado");
+            res.status(200).json({ 
+                message: "Login realizado com sucesso!",
                 user: {
-                    entrar : false }
-                  });
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    entrar: true 
+                }
+            });
+        } else {
+            res.status(401).json({ 
+                message: "Email ou senha incorretos.",
+                user: { entrar: false }
+            });
         }
-    });
-});
-
-
-
-
-
-
-
-
-
-
-app.get('/', (req, res) => {
-  const query = `SELECT * FROM users`;
-  db.all(query,[], (err, rows) => {
-    if (err) {
-      console.error(err.message);
-      return res.status(400).send('Erro ao buscar dados: ' + err.message);
+    } catch (err) {
+        console.error(err);
+        return res.status(500).json({ message: "Erro interno no servidor." });
     }
-
-    res.json(rows);
-  });
 });
 
-app.delete('/', (req, res) => {
-  const query = `DELETE * FROM users`
-  db.run(query, [], (err) => {}) 
 
+
+
+
+
+
+
+
+
+app.get('/', async (req, res) => {
+    const query = `SELECT * FROM users`;
+
+    try {
+        const [rows] = await db.query(query);
+        res.json(rows);
+    } catch (err) {
+        console.error(err);
+        res.status(400).send('Erro ao buscar dados: ' + err.message);
+    }
+});
+
+
+
+
+app.delete('/', async (req, res) => {
+    const query = `DELETE FROM users`; // MySQL não usa 'DELETE *', apenas 'DELETE'
+
+    try {
+        await db.query(query);
+        res.json({ message: "Todos os usuários foram deletados." });
+    } catch (err) {
+        console.error(err);
+        res.status(500).send('Erro ao deletar.');
+    }
 });
   
 

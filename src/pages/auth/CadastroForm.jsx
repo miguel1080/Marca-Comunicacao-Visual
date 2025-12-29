@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { useRef } from 'react'
 import InputPadrao from '../../components/ui/InputPadrao.jsx'
 import BotaoPrincipal from '../../components/ui/BotaoPrincipal.jsx'
@@ -6,7 +7,8 @@ import cadastrar from '../../services/cadastroService.js'
 
 
 export default function CadastroForm({setMensagem}) {
-  
+  const navigate = useNavigate()
+
   const inputName = useRef(null)
   const inputEmail = useRef(null)
   const inputPassword = useRef(null)
@@ -15,7 +17,7 @@ export default function CadastroForm({setMensagem}) {
   const inputCPF = useRef(null)
   const inputPhone = useRef(null)
 
- function handleSubmit(event) {
+ async function handleSubmit(event) {
     
     const data = {
         name: inputName.current?.value,
@@ -27,9 +29,12 @@ export default function CadastroForm({setMensagem}) {
         phone: inputPhone.current?.value
     };
 
-    // Passamos o evento e o objeto de dados para o serviço
-    cadastrar(event, data, setMensagem);
-  }
+
+    const sucesso = await cadastrar(event, data, setMensagem);
+    if (sucesso) {
+      navigate('/home');
+    }
+  } 
   
   return (
     <form className="form-animado cadastro-grid" onSubmit={handleSubmit}>
@@ -48,7 +53,7 @@ export default function CadastroForm({setMensagem}) {
         label="Data de Nascimento" 
         id="birthDate" 
         type="date" 
-        placeholder=" " // Espaço vazio ajuda no layout do date
+        placeholder=" " 
         ref={inputBirthDate}
       />
       

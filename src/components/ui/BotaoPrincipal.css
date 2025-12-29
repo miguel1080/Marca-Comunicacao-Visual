@@ -23,12 +23,23 @@
 }
 
 .botao-principal:hover {
-  background-color: #f0f0f0;
-  transform: translateY(-3px); /* Sobe levemente */
+  background-color: var(--color-white);
+  transform: translateY(-3px); 
   box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
 }
 
 .botao-principal:active {
-  transform: translateY(1px); /* Efeito de clique físico */
+  transform: translateY(1px);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 900px) {
+  .botao-principal {
+    padding: 0.8rem;
+    font-size: 1rem; 
+  }
+  
+  .botao-container {
+    margin-top: 0rem; 
+  }
 }

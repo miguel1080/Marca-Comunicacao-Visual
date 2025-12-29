@@ -1,52 +1,102 @@
+/* src/components/authCard/AuthCard.css */
+
 .auth-card {
+ 
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  
-  padding: 3rem;
+  justify-content: flex-start; 
   width: 100%;
-  
-  /* Gradiente e Vidro */
-  background: linear-gradient(135deg, var(--color-blue-escuro), var(--color-blue-claro));
-  border-radius: 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  
-  /* Sombra suave */
-  box-shadow: 0 20px 40px rgba(0, 32, 100, 0.3);
-  color: var(--color-white);
+  padding: 3rem 2rem; 
   gap: 1rem;
-
+ 
+  background: linear-gradient(135deg, var(--color-blue-escuro), var(--color-blue-claro));
+  border-radius: 2rem;
+  border: none;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.192);
+  
+  
+  min-height: 500px;
+  max-height: 600px; 
   transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-
-  transition: max-height 0.6s ease-in-out, padding 0.6s ease;
-  height: auto;
   overflow: hidden;
 }
 
 
-/* Padronização dos elementos internos para Login e Cadastro */
-
-/* Logo pequena dentro do card */
-.auth-card img {
-  width: 6rem;
-  
-  filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.3));
-  
+.switch-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: margin 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
-/* Título (Login / Cadastro) */
-.auth-card h2 {
-  margin-bottom: 2rem;
+
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+ 
+}
+
+.header img {
+  width: 6rem;
+  filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.2));
+  margin-bottom: 0rem;
+}
+
+.header h2 {
   font-size: 1.8rem;
   font-weight: 600;
-  letter-spacing: 1px;
-  
+  letter-spacing: 0.5px;
+  animation: fadeSlideUp 0.6s ease-out forwards;
+  color: var(--color-white);
+  filter: drop-shadow(0px 4px 6px rgba(0, 0, 0, 0.253));
 }
 
-/* Responsividade do Card */
+
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
 @media (max-width: 900px) {
   .auth-card {
-    padding: 3rem;
+    padding: 1.5rem;
+    
+    
+    height: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+ 
+  .switch-wrapper {
+    transform: scale(0.9); 
+  }
+
+  .header img {
+    width: 4rem;
+  }
+
+  .header h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0rem;
+  }
+
+  
+  .posicao-login {
+    margin-top: 1rem;
+    margin-bottom: 0rem;
   }
 }

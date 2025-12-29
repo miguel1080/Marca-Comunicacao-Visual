@@ -1,21 +1,27 @@
+import { useNavigate } from 'react-router-dom'
 import { useRef } from 'react'
 import InputPadrao from '../../components/ui/InputPadrao.jsx'
 import BotaoPrincipal from '../../components/ui/BotaoPrincipal.jsx'
 import login from '../../services/loginService.js'
 
 export default function LoginForm({setMensagem}) {
-
+const navigate = useNavigate()
 const inputEmail = useRef(null)
 const inputPassword = useRef(null)
 
 
-function handleSubmit(event) {
+async function handleSubmit(event) {
     const data = {        
         email: inputEmail.current?.value,
         password: inputPassword.current?.value,
     };
 
-     login(event, data, setMensagem);
+     const sucesso = await login(event, data, setMensagem); 
+    
+    // 3. Se o login funcionar, navegue!
+    if (sucesso) {
+       navigate('/home');
+    }
   }
 
 

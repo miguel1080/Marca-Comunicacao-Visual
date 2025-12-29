@@ -9,7 +9,7 @@
   width: 100%;
   height: auto;
   /* Sombra suave */
-  filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(0px 10px 20px rgba(0, 0, 0, 0.3));
   
   /* A animação agora vive dentro do componente */
   animation: float 6s ease-in-out infinite;
@@ -18,6 +18,6 @@
 /* Animação de flutuar */
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-15px); }
   100% { transform: translateY(0px); }
 }

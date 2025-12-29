@@ -1,4 +1,4 @@
-/* Container que agrupa Label e Input */
+
 .input-padrao-group {
   display: flex;
   flex-direction: column;
@@ -10,31 +10,46 @@
   font-size: 0.9rem;
   font-weight: 500;
   margin-left: 0.2rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--color-white);
 }
 
 .input-padrao-group input {
   padding: 0.8rem 1rem;
   border-radius: 0.5rem;
-  /* Importante: Mantemos a borda transparente para o layout não pular no hover */
-  border: 2px solid transparent; 
-  background-color: rgba(255, 255, 255, 0.95);
-  font-size: 1rem;
+  
+  border: none; 
+  background-color: var(--color-white);
   outline: none;
   width: 100%;
   transition: all 0.3s ease;
-  color: #333; /* Cor do texto digitado */
+  color: #333; 
 }
 
-/* Estado de Foco (O brilho azul) */
+
 .input-padrao-group input:focus {
-  background-color: #fff;
-  border-color: var(--color-blue-claro);
-  box-shadow: 0 0 0 4px rgba(0, 201, 236, 0.3);
+  background-color: var(--color-white);
+  box-shadow: 0 0 0 4px rgba(0, 195, 255, 0.548);
   transform: translateY(-2px);
 }
 
 .input-padrao-group input::placeholder {
   color: #999;
   font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .input-padrao-group input {
+    padding: 0.6rem 0.8rem; 
+    font-size: 0.8rem;      
+  }
+
+  .input-padrao-group label {
+    font-size: 0.8rem;     
+    margin-bottom: 0.1rem;
+  }
+  
+  
+  .input-padrao-group {
+    gap: 0.1rem; 
+  }
 }

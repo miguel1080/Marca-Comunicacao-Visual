@@ -33,7 +33,7 @@ function Auth() {
        
         <section className="direita slide-in-right">
             <AuthCard>
-                <div>
+                <div className={`switch-wrapper ${isLogin ? 'posicao-login' : 'posicao-cadastro'}`}>
                     <ToggleSwitch 
                         labelLeft="Login" 
                         labelRight="Cadastro" 
@@ -42,9 +42,13 @@ function Auth() {
                     />
                 </div>
                 
-                <img src={Logo} alt="logo da marca" /> 
-                
-                <h2 className="titulo-auth">{isLogin ? 'Login' : 'Cadastro'}</h2>
+                <div 
+                    className="header" 
+                    key={isLogin ? 'header-login' : 'header-cadastro'}
+                    > 
+                    <img src={Logo} alt="logo da marca" /> 
+                    <h2 className="titulo-auth">{isLogin ? 'Login' : 'Cadastro'}</h2>
+              </div>
 
               
                 <div key={isLogin ? 'login' : 'cadastro'} className="anime-wrapper">

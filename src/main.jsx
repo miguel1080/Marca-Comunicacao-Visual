@@ -1,13 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom' // Importar o roteador
-import './index.css'
-import App from './pages/App.jsx' // Importar o novo App que criámos
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import "./index.css";
+import App from "./pages/App.jsx";
+import { LoadingProvider } from "./context/LoadingContext.jsx";
 
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter> {/* Envolver tudo com o BrowserRouter */}
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
-)
+    <LoadingProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </LoadingProvider>
+  </StrictMode>
+);

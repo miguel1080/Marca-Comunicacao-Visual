@@ -5,22 +5,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  
   min-width: 200px;
-  max-width: 200px; 
+  max-width: 200px;
   max-height: 40px;
   min-height: 40px;
-  
   background-color: var(--color-white);
-  border: none; 
+  border: none;
   border-radius: 2rem;
   cursor: pointer;
   user-select: none;
-  overflow: hidden; 
-  
+  overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.199);
-  transition: transform 0.2s ease; 
-  gap: 0rem; 
+  transition: transform 0.2s ease;
+  gap: 0rem;
 }
 
 .toggle-container:active {
@@ -31,16 +28,14 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0; 
+  left: 0;
   width: 50%;
   border: none;
   background-color: var(--color-blue-escuro);
-  border-radius: 1rem; 
+  border-radius: 1rem;
   z-index: 1;
-
   transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-
 
 .slide-left {
   transform: translateX(0%);
@@ -49,7 +44,6 @@
 .slide-right {
   transform: translateX(100%);
 }
-
 
 .toggle-label {
   flex: 1;
@@ -71,11 +65,11 @@
 @media (max-width: 900px) {
   .toggle-container {
     max-width: 160px;
-    min-width: 160px;  
+    min-width: 160px;
     max-height: 35px;
-    min-height: 35px; 
+    min-height: 35px;
   }
-  
+
   .toggle-label {
     font-size: 0.8rem;
   }

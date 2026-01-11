@@ -1,40 +1,32 @@
 .notificacao-box {
-    position: fixed;
-    top: 20px;
-    
-   
-    left: 50%;
-    
-    transform: translateX(-50%); 
-    
-    background-color: #333; 
-    color: #fff;
-    padding: 15px 30px; 
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-    z-index: 9999;
-    font-size: 16px;
-    text-align: center;
-    min-width: 300px; 
-
-
-    border-left: 6px solid #0d47a1; 
-    border-right: 6px solid #0d47a1;
-
-    
-    animation: descerDoTopo 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: var(--color-white);
+  padding: 15px 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  z-index: 9999;
+  font-size: 16px;
+  text-align: center;
+  min-width: 300px;
+  border-left: 6px solid #0d47a1;
+  border-right: 6px solid #0d47a1;
+  animation: descerDoTopo 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
 
-
 @keyframes descerDoTopo {
-    from {
-        opacity: 0;
-     
-        transform: translate(-50%, -150%);
-    }
-    to {
-        opacity: 1;
-        
-        transform: translate(-50%, 0);
-    }
+  from {
+    opacity: 0;
+
+    transform: translate(-50%, -150%);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translate(-50%, 0);
+  }
 }

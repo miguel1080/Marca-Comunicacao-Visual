@@ -1,40 +1,36 @@
-/* src/pages/auth/Auth.css */
-
 :root {
   --width-esquerda: 500px;
   --width-direita: 400px;
-  --width-direita-expandida: 800px; 
+  --width-direita-expandida: 800px;
   --gap-dinamico: clamp(2rem, 10vw, 10rem);
 }
 
-/* --- LAYOUT DA PÁGINA --- */
 main {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
   gap: var(--gap-dinamico);
-  
+
   min-height: 100vh;
   width: 100%;
-  
+
   background: linear-gradient(
-    0deg, 
-    rgb(168, 168, 168), 
+    0deg,
+    rgb(168, 168, 168),
     var(--color-white),
     var(--color-white),
-    var(--color-white), 
     var(--color-white),
     var(--color-white),
-    var(--color-white), 
+    var(--color-white),
+    var(--color-white),
     rgb(168, 168, 168)
   );
-  
+
   padding: 2rem;
   overflow-x: hidden;
 }
 
-/* --- LADO ESQUERDO --- */
 .esquerda {
   display: flex;
   flex-direction: column;
@@ -53,38 +49,38 @@ main {
 }
 
 .esquerda h1 {
-  font-size: 6rem;  
+  font-size: 6rem;
   line-height: 1;
   filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.5));
 }
 
-/* --- LADO DIREITO --- */
 .direita {
   width: 100%;
   max-width: var(--width-direita);
   display: flex;
   justify-content: center;
-  transition: 
-    transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55),
+  transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55),
     max-width 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
   z-index: 2;
 }
 
 @media (min-width: 900px) {
   main.modo-cadastro .esquerda {
-    transform: translateX(calc(var(--width-direita-expandida) + var(--gap-dinamico)));
+    transform: translateX(
+      calc(var(--width-direita-expandida) + var(--gap-dinamico))
+    );
   }
 
   main.modo-cadastro .direita {
     max-width: var(--width-direita-expandida);
-    transform: translateX(calc((var(--width-esquerda) + var(--gap-dinamico)) * -1));
+    transform: translateX(
+      calc((var(--width-esquerda) + var(--gap-dinamico)) * -1)
+    );
   }
 }
 
-/* --- ESTILOS DO CARD E ANIMAÇÕES --- */
-
 main.modo-cadastro .auth-card {
-  min-height: 850px; 
+  min-height: 850px;
   max-height: 850px;
 }
 
@@ -97,40 +93,31 @@ main.modo-cadastro .auth-card {
 }
 
 @keyframes smoothFadeIn {
-  0% { 
-    opacity: 0; 
-    transform: translateY(20px) scale(0.95); 
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
   }
-  100% { 
-    opacity: 1; 
-    transform: translateY(0) scale(1); 
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-/* =========================================
-   NOVAS CLASSES PARA O GRID (Substituindo estilos inline)
-   ========================================= */
-
-/* Wrapper que envolve o formulário no Auth.jsx para garantir largura */
 .anime-wrapper {
   width: 100%;
 }
 
-/* Configuração do Grid para o Cadastro */
 .cadastro-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Duas colunas */
+  grid-template-columns: 1fr 1fr;
   gap: 1rem;
   width: 100%;
-  
 }
 
-/* Classe utilitária para itens que devem ocupar 2 colunas */
 .grid-span-2 {
   grid-column: span 2;
 }
 
-/* Container para centralizar o botão no grid */
 .btn-container {
   grid-column: span 2;
   margin-top: 1rem;
@@ -138,36 +125,56 @@ main.modo-cadastro .auth-card {
   justify-content: center;
 }
 
-/* --- Responsividade e Animações de Entrada da Página --- */
 @media (max-width: 900px) {
-    main {
-        justify-content: center;
-        flex-direction: column;
-        gap: 1rem;
-        padding: 1rem;
-        
-        
-    }
-    .esquerda {
+  main {
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .esquerda {
     display: none;
-    }
-    
-    main.modo-cadastro .esquerda, 
-    main.modo-cadastro .direita { transform: none; }
-    
-    /* No mobile, o grid deve virar uma coluna só para não quebrar */
-    .cadastro-grid {
-      grid-template-columns: 1fr;
-    }
-    .grid-span-2 {
-      grid-column: auto;
-    }
-    .btn-container {
-      grid-column: auto;
-    }
+  }
+
+  main.modo-cadastro .esquerda,
+  main.modo-cadastro .direita {
+    transform: none;
+  }
+
+  .cadastro-grid {
+    grid-template-columns: 1fr;
+  }
+  .grid-span-2 {
+    grid-column: auto;
+  }
+  .btn-container {
+    grid-column: auto;
+  }
 }
 
-.slide-in-left { animation: slideLeft 1s ease-out forwards; }
-.slide-in-right { animation: slideRight 1s ease-out forwards; }
-@keyframes slideLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes slideRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+.slide-in-left {
+  animation: slideLeft 1s ease-out forwards;
+}
+.slide-in-right {
+  animation: slideRight 1s ease-out forwards;
+}
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
